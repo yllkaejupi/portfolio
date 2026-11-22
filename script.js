@@ -23,7 +23,7 @@ function createStars(){
     canvas.height = canvas.offsetHeight
 
     // bigger screen = more stars
-    const count = Math.floor((canvas.width * canvas.height) / 2000)
+    const count = Math.floor((canvas.width * canvas.height) / 1100)   // smaller number = more stars
     stars = []
 
     for(let i = 0; i < count; i++){
@@ -172,22 +172,24 @@ const projects = [
         image: "images/lostfound.png"
     },
     {
-        title: "forkd (In Progress)",
-        tech: "HTML · CSS · JS",
-        description: "A recipe discovery website currently in development. So far it has a responsive layout with a hero search, category browsing, popular recipes and a seasonal section, plus a mobile navigation menu. Next up: recipe data, search, favorites, collections and a grocery list.",
+        title: "forkd",
+        category: "Web",
+        tech: "HTML · CSS · JavaScript · localStorage",
+        description: "A recipe discovery and cooking companion built with vanilla JavaScript. Browse and search recipes by category, open any recipe for its ingredients and steps, and follow along in a step-by-step cooking mode. Favorites, personal collections and an interactive grocery list (add a recipe's ingredients, then check them off as you shop) are saved in the browser with localStorage.",
         links: [
             { label: "View Project", url: "https://github.com/yllkaejupi/forkd" }
         ],
         image: "images/forkd.png"
     },
     {
-        title: "JavaFX Chat Room",
-        tech: "Java · JavaFX · Sockets · Multithreading",
-        description: "A real-time, multi-client chat application in Java with a client-server architecture. Users create and join rooms and message each other, while the server handles every client on its own thread and distributes messages through BlockingQueues.",
+        title: "Kosovo Hiking Trips",
+        tech: "Python · BeautifulSoup · JavaScript · HTML/CSS",
+        description: "My first web scraping project. Hiking clubs in Kosovo post their weekend trips across websites, Instagram and Facebook, so I built a Python scraper that collects them into one clean JSON feed, with data cleaning, duplicate checks and error handling. A JavaScript page shows the trips as cards you can filter by difficulty and date.",
         links: [
-            { label: "View Project", url: "https://github.com/yllkaejupi/JavaFX-Chat-Room" }
+            { label: "Live Demo", url: "https://yllkaejupi.github.io/kosovo-hiking-trips/" },
+            { label: "View Project", url: "https://github.com/yllkaejupi/kosovo-hiking-trips" }
         ],
-        image: "images/chatroom.png"
+        image: "images/hiking.png"
     },
     {
         title: "IMDb Movie Analysis",
@@ -198,6 +200,15 @@ const projects = [
             { label: "View Project", url: "https://github.com/yllkaejupi/imdb-movie-analysis" }
         ],
         image: "images/imdb.png"
+    },
+    {
+        title: "JavaFX Chat Room",
+        tech: "Java · JavaFX · Sockets · Multithreading",
+        description: "A real-time, multi-client chat application in Java with a client-server architecture. Users create and join rooms and message each other, while the server handles every client on its own thread and distributes messages through BlockingQueues.",
+        links: [
+            { label: "View Project", url: "https://github.com/yllkaejupi/JavaFX-Chat-Room" }
+        ],
+        image: "images/chatroom.png"
     }
 ]
 
@@ -206,7 +217,7 @@ const projectsGrid = document.querySelector("#projects-grid")
 projects.forEach(function(project){
     const card = document.createElement("div")
     card.classList.add("project-card")
-    card.setAttribute("data-aos", "fade-up")
+    card.setAttribute("data-aos", "fade-up") 
 
     // build one <a> per link
     const linksHTML = project.links.map(function(link){
@@ -235,105 +246,302 @@ copyBtn.addEventListener("click", function(){
     })
 })
 
-// ---------- Skills: constellations ----------
-// x / y are percentages inside the sky box; lines connect stars by their position in the list
-const constellations = [
+// ---------- Skills: grouped boxes ----------
+// Each group becomes one box; each skill becomes a small "chip". "icon" is optional.
+const skillGroups = [
     {
-        name: "Code",
-        subtitle: "Languages & databases",
-        stars: [
-            { name: "Java",       icon: "fa-brands fa-java",    x: 14, y: 28 },
-            { name: "Python",     icon: "fa-brands fa-python",  x: 34, y: 72 },
-            { name: "JavaScript", icon: "fa-brands fa-js",      x: 55, y: 26 },
-            { name: "MySQL",      icon: "devicon-mysql-plain", x: 72, y: 74 },
-            { name: "PostgreSQL", icon: "devicon-postgresql-plain",   x: 88, y: 30 }
-        ],
-        lines: [[0, 1], [1, 2], [2, 3], [3, 4], [1, 3], [2, 4]]
+        name: "Languages",
+        subtitle: "What I write code in",
+        skills: [
+            { name: "Java",       icon: "fa-brands fa-java" },
+            { name: "Python",     icon: "fa-brands fa-python" },
+            { name: "JavaScript", icon: "fa-brands fa-js" },
+            { name: "TypeScript", icon: "devicon-typescript-plain" }
+        ]
     },
     {
-        name: "Craft",
-        subtitle: "Web, design & tooling",
-        stars: [
-            { name: "HTML",    icon: "fa-brands fa-html5",    x: 12, y: 72 },
-            { name: "CSS",     icon: "fa-brands fa-css3-alt", x: 28, y: 26 },
-            { name: "VS Code", icon: "devicon-vscode-plain",      x: 46, y: 74 },
-            { name: "Netlify", icon: "devicon-netlify-plain",  x: 64, y: 28 },
-            { name: "Figma",   icon: "fa-brands fa-figma",    x: 80, y: 74 },
-            { name: "Canva",   icon: "devicon-canva-original",   x: 90, y: 26 }
-        ],
-        lines: [[0, 1], [1, 2], [2, 3], [3, 4], [4, 5], [1, 3], [2, 4]]
+        name: "Web",
+        subtitle: "Building for the browser",
+        skills: [
+            { name: "HTML",    icon: "fa-brands fa-html5" },
+            { name: "CSS",     icon: "fa-brands fa-css3-alt" },
+            { name: "Netlify", icon: "devicon-netlify-plain" }
+        ]
+    },
+    {
+        name: "Data",
+        subtitle: "Storing & making sense of it",
+        skills: [
+            { name: "MySQL",         icon: "devicon-mysql-plain" },
+            { name: "PostgreSQL",    icon: "devicon-postgresql-plain" },
+            { name: "pandas",        icon: "devicon-pandas-plain" },
+            { name: "scikit-learn",  icon: "devicon-scikitlearn-plain" },
+            { name: "BeautifulSoup" }                     
+        ]
+    },
+    {
+        name: "Design & tools",
+        subtitle: "Planning and everyday workflow",
+        skills: [
+            { name: "Figma",   icon: "fa-brands fa-figma" },
+            { name: "Canva",   icon: "devicon-canva-original" },
+            { name: "VS Code", icon: "devicon-vscode-plain" },
+            { name: "GitHub",  icon: "fa-brands fa-github" }
+        ]
     }
 ]
 
-const constellationsBox = document.querySelector("#constellations")
+const skillGroupsBox = document.querySelector("#skill-groups")
 
-constellations.forEach(function(group, groupIndex){
-    const panel = document.createElement("div")
-    panel.classList.add("constellation")
-    panel.setAttribute("data-aos", "fade-up")
-    panel.setAttribute("data-aos-delay", groupIndex * 150)
+skillGroups.forEach(function(group, groupIndex){
+    const box = document.createElement("div")
+    box.classList.add("skill-group")
+    box.setAttribute("data-aos", "fade-up")
+    box.setAttribute("data-aos-delay", groupIndex * 100)   // the boxes appear one after another
 
-    const linesHTML = group.lines.map(function(pair, i){
-        const a = group.stars[pair[0]]
-        const b = group.stars[pair[1]]
-        return `<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" pathLength="1"
-                    data-from="${pair[0]}" data-to="${pair[1]}" style="--d:${i * 0.25}s"></line>`
+    // build one chip per skill; add the icon only if the skill has one
+    const chipsHTML = group.skills.map(function(skill){
+        const icon = skill.icon ? `<i class="${skill.icon}" aria-hidden="true"></i>` : ""
+        return `<li class="chip">${icon}${skill.name}</li>`
     }).join("")
 
-    const starsHTML = group.stars.map(function(star, i){
-        return `<div class="skill-star" data-index="${i}" tabindex="0"
-                    style="left:${star.x}%; top:${star.y}%; animation-delay:${(i * 0.7).toFixed(1)}s">
-                    <span class="orb"><i class="${star.icon}"></i></span>
-                    <span class="name">${star.name}</span>
-                </div>`
-    }).join("")
-
-    panel.innerHTML = `
-        <div class="constellation-head">
-            <span class="constellation-tag">Constellation ${String(groupIndex + 1).padStart(2, "0")}</span>
+    box.innerHTML = `
+        <div class="skill-group-head">
             <h3>${group.name}</h3>
-            <p>${group.subtitle}</p>
+            <span class="skill-group-num">${String(groupIndex + 1).padStart(2, "0")}</span>
         </div>
-        <div class="sky">
-            <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${linesHTML}</svg>
-            ${starsHTML}
-        </div>
+        <p>${group.subtitle}</p>
+        <ul class="chips">${chipsHTML}</ul>
     `
 
-    // hovering a star lights up the lines attached to it
-    const lines = panel.querySelectorAll("line")
-
-    panel.querySelectorAll(".skill-star").forEach(function(node){
-        const index = node.dataset.index
-
-        function light(on){
-            lines.forEach(function(line){
-                if(line.dataset.from === index || line.dataset.to === index){
-                    line.classList.toggle("lit", on)
-                }
-            })
-        }
-
-        node.addEventListener("mouseenter", function(){ light(true) })
-        node.addEventListener("mouseleave", function(){ light(false) })
-        node.addEventListener("focus", function(){ light(true) })
-        node.addEventListener("blur", function(){ light(false) })
-    })
-
-    constellationsBox.appendChild(panel)
+    skillGroupsBox.appendChild(box)
 })
 
-// draw the constellation lines once they scroll into view
-const skyObserver = new IntersectionObserver(function(entries){
-    entries.forEach(function(entry){
-        if(entry.isIntersecting){
-            entry.target.classList.add("drawn")
-            skyObserver.unobserve(entry.target)
+// the skill boxes and project cards were added after AOS first scanned the page, so tell it to look again.
+AOS.refreshHard()
+
+// ---------- Scorpius: the hero constellation ----------
+// x / y are percentages inside the round map box (#sco-map).
+// Stars with a "section" are clickable and take you to that part of the page.
+// "stretch" says where the star goes when the constellation spreads down the page:
+//   at: "about"              → next to that section's anchor point
+//   between: [...], t: 0.5   → part of the way from one section to the next
+//   dx / dy                  → nudge in pixels (keeps the scorpion's wiggle)
+const SCORPIUS = [
+    { greek: "β", x: 70, y: 8,  stretch: { at: "home", dx: 34, dy: -104 } },
+    { greek: "ν", x: 78, y: 17, stretch: { at: "home", dx: 81, dy: -47 } },
+    { greek: "δ", x: 66, y: 18, section: "home",     label: "Home",     stretch: { at: "home", dx: 0 } },
+    { greek: "π", x: 63, y: 27, stretch: { between: ["home", "about"], t: 0.5, dx: -16 } },
+    { greek: "σ", x: 57, y: 31, section: "about",    label: "About",    stretch: { at: "about", dx: -29 } },
+    { greek: "α", x: 51, y: 39, section: "skills",   label: "Skills",   stretch: { at: "skills", dx: -44 }, antares: true },
+    { greek: "τ", x: 47, y: 46, stretch: { between: ["skills", "projects"], t: 0.35, dx: -60 } },
+    { greek: "ε", x: 45, y: 55, stretch: { between: ["skills", "projects"], t: 0.68, dx: -73 } },
+    { greek: "μ", x: 43, y: 63, stretch: { at: "projects", dx: -81, dy: -234 } },
+    { greek: "ζ", x: 40, y: 71, section: "projects", label: "Projects", stretch: { at: "projects", dx: -83 } },
+    { greek: "η", x: 39, y: 80, stretch: { between: ["projects", "contact"], t: 0.55, dx: -86 } },
+    { greek: "θ", x: 45, y: 88, stretch: { at: "contact", dx: -60, dy: 104 } },
+    { greek: "ι", x: 55, y: 91, stretch: { at: "contact", dx: -8,  dy: 138 } },
+    { greek: "κ", x: 63, y: 85, stretch: { at: "contact", dx: 39,  dy: 86 } },
+    { greek: "λ", x: 61, y: 77, section: "contact",  label: "Contact",  stretch: { at: "contact", dx: 29 } }   // Shaula, the stinger
+]
+
+// each pair = a line between two stars (by their position in the list above)
+const SCORPIUS_LINES = [
+    [0, 2], [1, 2], [2, 3], [3, 4], [4, 5], [5, 6], [6, 7],
+    [7, 8], [8, 9], [9, 10], [10, 11], [11, 12], [12, 13], [13, 14]
+]
+
+const scorpiusLayer = document.querySelector("#scorpius")
+const scorpiusMap = document.querySelector("#sco-map")
+
+// 1) Build the elements once. Lines first, so the stars sit on top of them.
+const lineEls = SCORPIUS_LINES.map(function(){
+    const line = document.createElement("div")
+    line.className = "sco-line"
+    line.setAttribute("aria-hidden", "true")
+    scorpiusLayer.appendChild(line)
+    return line
+})
+
+SCORPIUS.forEach(function(star){
+    let el
+
+    if(star.section){
+        // a real link, so it works with the keyboard and without JavaScript tricks
+        el = document.createElement("a")
+        el.href = "#" + star.section
+        el.className = "sco-star"
+        el.setAttribute("aria-label", "Go to " + star.label)
+        el.innerHTML = `<span class="sco-dot"></span><span class="sco-label">${star.label}</span>`
+        if(star.section === "home") el.classList.add("home")
+        if(star.antares) el.classList.add("antares")
+    } else {
+        el = document.createElement("span")
+        el.className = "sco-star minor"
+        el.setAttribute("aria-hidden", "true")
+    }
+
+    scorpiusLayer.appendChild(el)
+    star.el = el          // remember the element on the star object
+    star.pos = { x: 0, y: 0 }
+})
+
+// 2) Draw a line from point a to point b:
+//    put a thin div at a, make it as long as the distance, and rotate it toward b
+function placeLine(line, a, b){
+    const dx = b.x - a.x
+    const dy = b.y - a.y
+    const length = Math.hypot(dx, dy)                 // Pythagoras: √(dx² + dy²)
+    const angle = Math.atan2(dy, dx) * 180 / Math.PI  // radians → degrees
+
+    line.style.left = a.x + "px"
+    line.style.top = a.y + "px"
+    line.style.width = length + "px"
+    line.style.transform = `rotate(${angle}deg)`
+}
+
+// ---- state: which shape are we in, and which section is on screen? ----
+let heroVisible = true    // is the hero mostly on screen?
+let forced = false        // true for a moment after a click, while the page scrolls
+let pulsing = false       // the little zoom before the stretch
+let activeSection = "home"
+
+// the stretch needs room on the right, so it only happens on wide screens
+function isWide(){ return window.innerWidth >= 1000 }
+function isStretched(){ return isWide() && (forced || !heroVisible) }
+
+// page position of a section's anchor point (a bit below its top edge)
+function anchorY(id){
+    const section = document.getElementById(id)
+    return section.getBoundingClientRect().top + window.scrollY + 160
+}
+
+// 3a) compact: positions inside the hero map
+function compactPositions(){
+    const box = scorpiusMap.getBoundingClientRect()
+    const left = box.left + window.scrollX
+    const top = box.top + window.scrollY
+    const zoom = pulsing ? 1.12 : 1          // the small zoom before stretching
+    const cx = left + box.width / 2
+    const cy = top + box.height / 2
+
+    return SCORPIUS.map(function(star){
+        const x = left + (star.x / 100) * box.width
+        const y = top + (star.y / 100) * box.height
+        // zooming = moving every point away from the center by the same factor
+        return { x: cx + (x - cx) * zoom, y: cy + (y - cy) * zoom }
+    })
+}
+
+// 3b) stretched: positions down the right side of the page
+function stretchedPositions(){
+    const sideX = document.documentElement.clientWidth - 110
+
+    return SCORPIUS.map(function(star){
+        const s = star.stretch
+        let y
+        if(s.at){
+            y = anchorY(s.at)
+        } else {
+            // "lerp": start + (end - start) * t  → a point t of the way between them
+            const start = anchorY(s.between[0])
+            const end = anchorY(s.between[1])
+            y = start + (end - start) * s.t
+        }
+        return { x: sideX + (s.dx || 0), y: y + (s.dy || 0) }
+    })
+}
+
+// 4) Move everything to the right place. The CSS transitions on .sco-star and
+//    .sco-line animate the change, which is what makes it look like a stretch.
+function layoutScorpius(){
+    const stretched = isStretched()
+    const positions = stretched ? stretchedPositions() : compactPositions()
+    const activeIndex = SCORPIUS.findIndex(function(star){ return star.section === activeSection })
+
+    scorpiusLayer.classList.toggle("stretched", stretched)
+
+    SCORPIUS.forEach(function(star, i){
+        star.pos = positions[i]
+        star.el.style.left = star.pos.x + "px"
+        star.el.style.top = star.pos.y + "px"
+
+        if(star.section){
+            const isActive = star.section === activeSection
+            star.el.classList.toggle("active", stretched && isActive)
+
+            // the active star says "You are here", the others just show their name
+            const label = star.el.querySelector(".sco-label")
+            label.textContent = (stretched && isActive) ? "You are here · " + star.label : star.label
         }
     })
-}, { threshold: 0.4 })
 
-document.querySelectorAll(".sky").forEach(function(sky){ skyObserver.observe(sky) })
+    SCORPIUS_LINES.forEach(function(pair, i){
+        placeLine(lineEls[i], SCORPIUS[pair[0]].pos, SCORPIUS[pair[1]].pos)
+        // light up the part of the path you've already travelled
+        lineEls[i].classList.toggle("lit", !stretched || pair[1] <= activeIndex)
+    })
+}
 
-// the panels were added after AOS first scanned the page, so tell it to look again
-AOS.refreshHard()
+// 5) Clicking a star in the hero map: zoom a little, then stretch while scrolling
+SCORPIUS.forEach(function(star){
+    if(!star.section) return
+
+    star.el.addEventListener("click", function(event){
+        const target = document.getElementById(star.section)
+
+        // only do the animation from the compact map, on wide screens
+        if(isStretched() || !isWide() || star.section === "home") return   // normal link behaviour
+
+        event.preventDefault()   // we'll do the scrolling ourselves
+
+        if(reduceMotion){
+            target.scrollIntoView()
+            return
+        }
+
+        pulsing = true
+        layoutScorpius()                    // step 1: small zoom
+
+        setTimeout(function(){
+            pulsing = false
+            forced = true                   // stay stretched even though the hero is still visible
+            layoutScorpius()                // step 2: stretch...
+            target.scrollIntoView({ behavior: "smooth" })   // ...while the page scrolls
+
+            setTimeout(function(){
+                forced = false              // from now on, scrolling decides
+                layoutScorpius()
+            }, 1800)
+        }, 380)
+    })
+})
+
+// 6) Watch the page
+// is the hero at least half on screen? → compact map, otherwise stretched
+const heroHalfObserver = new IntersectionObserver(function(entries){
+    heroVisible = entries[0].intersectionRatio >= 0.5
+    layoutScorpius()
+}, { threshold: [0, 0.5, 1] })
+heroHalfObserver.observe(document.querySelector("#home"))
+
+// which section crosses the middle of the screen? → that's "you are here"
+// (rootMargin shrinks the watched area to a thin band around the middle)
+const sectionObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+        if(entry.isIntersecting){
+            activeSection = entry.target.id
+            layoutScorpius()
+        }
+    })
+}, { rootMargin: "-45% 0px -50% 0px" })
+
+SCORPIUS.forEach(function(star){
+    if(star.section) sectionObserver.observe(document.getElementById(star.section))
+})
+
+// re-measure whenever the page changes size: window resize, images loading,
+// fonts arriving, project cards being added...
+new ResizeObserver(layoutScorpius).observe(document.body)
+document.fonts.ready.then(layoutScorpius)
+layoutScorpius()

@@ -8,7 +8,7 @@
 
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Poppins:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
         <link rel="stylesheet" href="style.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/devicon.min.css">
@@ -18,7 +18,7 @@
     <body>
         <nav>
             <div class="nav-container">
-                <a href="#home" class="logo" data-aos="zoom-in" data-aos-duration="1000">Yllka</a>
+                <a href="#home" class="logo" data-aos="zoom-in" data-aos-duration="1000">Yllka✦</a>
 
                 <div class="links" id="nav-links">
                     <div class="link" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="100"><a href="#home">Home</a></div>
@@ -38,61 +38,103 @@
         <section id="home">
             <canvas id="stars" aria-hidden="true"></canvas>
 
-            <div class="hero-content">
-                <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="200">Hey I'm <span>Yllka</span></h1>
+            <div class="hero-inner">
+                <!-- Left: name, typewriter, button and socials -->
+                <div class="hero-content">
+                    <p class="sco-tag" data-aos="fade-up" data-aos-duration="1000">Home</p>
+                    <h1 data-aos="fade-up" data-aos-duration="1000" data-aos-delay="150">Yllka<br>Ejupi</h1>
+                    <!-- script.js types the roles into the <span> -->
+                    <div class="typewriter" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">&gt; I'm a <span>Developer</span></div>
 
-                <div class="typewriter" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="400">I'm a <span>Developer</span></div>
-                
-                <div class="social-links" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="600">
-                    <a href="https://github.com/yllkaejupi" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
-                    <a href="https://www.linkedin.com/in/yllka-ejupi-250242391/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                    <div class="hero-actions" data-aos="fade-up" data-aos-duration="1000" data-aos-delay="550">
+                        <a href="#projects" class="btn-main">See my work</a>
+                        <div class="social-links">
+                            <a href="https://github.com/yllkaejupi" aria-label="GitHub" target="_blank" rel="noopener"><i class="fa-brands fa-github" aria-hidden="true"></i></a>
+                            <a href="https://www.linkedin.com/in/yllka-ejupi-250242391/" aria-label="LinkedIn" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin" aria-hidden="true"></i></a>
+                        </div>
+                    </div>
                 </div>
 
+                <!-- Right: the empty map box. script.js places the Scorpius stars on top of it.
+                     (No data-aos here: AOS moves elements while animating, which would
+                     throw off the star positions measured from this box.) -->
+                <div class="hero-map">
+                    <div id="sco-map"></div>
+                    <p class="map-caption">Click a star to travel</p>
+                </div>
             </div>
         </section>
 
-        <section id="about">
-            <h2 class="section-title" data-aos="fade-up">About <span>Me</span></h2>
-            <div class="about-block">
+        <!-- class="light" = light blue section (colors in style.css) -->
+        <section id="about" class="light">
+            <div class="section-inner">
+                <p class="sco-tag on-light" data-aos="fade-up">About</p>
+                <h2 class="section-heading" data-aos="fade-up">Hi, I'm Yllka - here to connect ideas and make things happen.</h2>
 
-                <div class="about-image" data-aos="fade-up" data-aos-duration="1000">
-                    <img src="images/mypic.jpg" alt="Photo of Yllka">
+                <div class="about-block">
+
+                    <!-- round photo with a slowly circling "orbit" ring around it -->
+                    <figure class="about-image" data-aos="fade-up" data-aos-duration="1000">
+                        <div class="orbit-frame">
+                            <div class="orbit" aria-hidden="true"><span class="orbit-star"></span></div>
+                            <img src="images/mypic.jpg" alt="Photo of Yllka">
+                        </div>
+                    </figure>
+
+                    <div class="about-text" data-aos="fade-up" data-aos-duration="1000">
+                        <p> I’m a Computer Science graduate and I love turning ideas into things that actually work. I started out with Java and data analysis, and gradually developed an interest in web development. Through academic and personal projects, I've built a foundation in programming, problem-solving, and collaborative work.
+                            I like picking up new tools along the way and I'm looking forward to gaining professional experience, taking on new challenges, and growing as a developer.</p>
+                        <p class="fun-fact"> ✦ Fun fact: Yllka means "star" in Albanian, so you'll find a few of them around here.</p>
+
+                        <!-- quick facts: <dl> is the HTML list for "label: value" pairs.
+                             To add one, copy a <div> with a <dt> (label) and <dd> (value). -->
+                        <dl class="about-facts">
+                            <div><dt>Education</dt><dd>University of Prishtina - Computer Science</dd></div>
+                            <div><dt>Status</dt><dd>Open to opportunities</dd></div>
+                        </dl>
+
+                        <a href="files/cv.pdf" download class="btn-main">Download CV</a>
+                    </div>
+
                 </div>
-
-                <div class="about-text" data-aos="fade-up" data-aos-duration="1000">
-                    <p> I’m a Computer Science graduate and I love turning ideas into things that actually work. I started out with Java and data analysis, and gradually developed an interest in web development. Through academic and personal projects, I've built a foundation in programming, problem-solving, and collaborative work. 
-                        I like picking up new tools along the way and I'm looking forward to gaining professional experience, taking on new challenges, and growing as a developer.</p>
-                    <p> Fun fact: Yllka means "star" in Albanian, so you'll find a few of them around here.</p>
-                    <a href="files/cv.pdf" download class="btn-main">Download CV</a>
-                </div>
-
             </div>
         </section>
 
         <section id="skills">
-            <h2 class="section-title" data-aos="fade-up">My <span>Skills</span></h2>
+            <div class="section-inner">
+                <!-- Skills sits at Antares, the red heart of Scorpius, so its tag is orange -->
+                <p class="sco-tag antares-tag" data-aos="fade-up">Skills</p>
+                <div class="skills-head">
+                    <h2 class="section-heading" data-aos="fade-up">Skills &amp; tools<span class="accent">✦</span></h2>
+                </div>
 
-            <div class="constellations" id="constellations">
-                <!-- Constellations are drawn by script.js -->
+                <div class="skill-groups" id="skill-groups">
+                    <!-- Skill boxes are filled in by script.js -->
+                </div>
             </div>
-
         </section>
 
-        <section id="projects">
-            <h2 class="section-title" data-aos="fade-up">My <span>Projects</span></h2>
+        <section id="projects" class="light">
+            <div class="section-inner">
+                <p class="sco-tag on-light" data-aos="fade-up">Projects</p>
+                <div class="projects-head">
+                    <h2 class="section-heading" data-aos="fade-up">Things I've built</h2>
+                </div>
 
-            <div class="projects-grid" id="projects-grid">
-                <!-- Project cards are filled in by script.js -->
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Project cards are filled in by script.js -->
+                </div>
             </div>
-
         </section>
 
         <section id="contact">
-            <h2 class="section-title" data-aos="fade-up">Get in <span>Touch</span></h2>
+            <div class="contact-head">
+                <p class="sco-tag" data-aos="fade-up">Contact</p>
+                <h2 class="section-heading" data-aos="fade-up">Let's build something together.</h2>
+            </div>
             <div class="contact-card" data-aos="fade-up">
 
                 <p class="contact-status"><span class="dot"></span> Open to opportunities</p>
-                <h3>Let's build something together.</h3>
                 <p>Have a project, an internship, or just an idea? My inbox is always open.</p>
                 
                 <div class="contact-actions">
@@ -106,10 +148,6 @@
                 </div>
 
             </div>
-            <i class="fa-solid fa-star deco-star star-1" aria-hidden="true"></i>
-            <i class="fa-solid fa-star deco-star star-2" aria-hidden="true"></i>
-            <i class="fa-solid fa-star deco-star star-3" aria-hidden="true"></i>
-            <i class="fa-regular fa-star deco-star star-4" aria-hidden="true"></i>
         </section>
 
         <footer>
@@ -119,6 +157,10 @@
                 <a href="#home">↑ Back to top</a>
             </div>
         </footer>
+
+        <!-- The Scorpius constellation layer: it covers the whole page, 
+                so the same stars can stretch from the hero map down to every section -->
+        <div id="scorpius"></div>
 
         <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
         <script>

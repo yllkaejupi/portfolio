@@ -1,6 +1,8 @@
 :root{
-    --main-color: rgb(48, 137, 179);   
-    --night: rgb(11, 16, 26);            
+    --main-color: #6EC1FF;               
+    --night: rgb(11, 16, 26);
+    --light: #D9E8F5;                   
+    --ease: cubic-bezier(.65, 0, .25, 1);
 }
 
 *{
@@ -18,6 +20,7 @@ html{
 }
 
 body{
+    position: relative;   /* so #scorpius can be placed in page coordinates */
     width: 100%;
     min-height: 100vh;
     background: var(--night);
@@ -50,8 +53,9 @@ nav.scrolled{
 
 .logo{
     justify-self: start;
+    font-family: 'Syne', sans-serif;
     font-size: 1.6rem;
-    font-weight: 700;
+    font-weight: 800;
     color: var(--main-color);
     text-decoration: none;
 }
@@ -118,28 +122,174 @@ section{
     padding: 80px 8%;
 }
 
-.section-title{
-    font-size: 2rem;
-    text-align: center;
-    margin-bottom: 2rem;
-}
-
-.section-title span{
-    color: var(--main-color);
-    text-shadow: 0 0 10px var(--main-color);
-}
-
 /* Home Section */
 #home{
     position: relative;
-    height: 100vh;
-    padding: 10vh 0 0;
+    min-height: 100vh;
+    padding: 14vh 6% 8vh;
     display: flex;
     justify-content: center;
     align-items: center;
-    text-align: center;
+    text-align: left;
     overflow: hidden;
     background: radial-gradient(ellipse at bottom, rgb(11, 16, 26) 0%, var(--night) 100%);
+}
+
+/* text on the left, Scorpius map on the right */
+.hero-inner{
+    position: relative;   /* lifts the text above the canvas */
+    z-index: 1;
+    width: 100%;
+    max-width: 1280px;
+    display: flex;
+    align-items: center;
+    gap: 3rem;
+}
+
+.sco-tag{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.8rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--main-color);
+    margin-bottom: 1rem;
+}
+
+/* "See my work" button + social icons in one row */
+.hero-actions{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 2.5rem;
+}
+
+/* right column: the map box + caption. flex 1.4 = it takes more space than the text */
+.hero-map{
+    flex: 1.4 1 520px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+#sco-map{
+    width: 100%;
+    max-width: 680px;
+    aspect-ratio: 1 / 1;          /* always a square, so the shape never squashes */
+    border-radius: 50%;
+    border: 1px dashed rgba(110, 193, 255, 0.18);
+    background: radial-gradient(circle, rgba(110, 193, 255, 0.07), transparent 65%);
+}
+
+.map-caption{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+/* ---------- Scorpius layer ---------- */
+#scorpius{
+    position: absolute;   /* positioned against <body>, i.e. the whole page */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 0;            /* takes no space; its stars hang out of it */
+    z-index: 150;         /* above the sections, below the nav (200) */
+    pointer-events: none; /* clicks pass through, except on the stars */
+}
+
+.sco-line{
+    position: absolute;
+    height: 1.5px;
+    background: rgba(110, 193, 255, 0.6);
+    transform-origin: 0 50%;      /* rotate around the line's starting point */
+    transition: left 1.2s var(--ease), top 1.2s var(--ease),
+                width 1.2s var(--ease), transform 1.2s var(--ease), background 0.5s;
+}
+
+.sco-star{
+    position: absolute;
+    width: 44px;                  
+    height: 44px;
+    margin: -22px 0 0 -22px;      /* so left/top point at the star's center */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: auto;
+    text-decoration: none;
+    transition: left 1.2s var(--ease), top 1.2s var(--ease);
+}
+
+.sco-star.minor{                
+    width: 7px;
+    height: 7px;
+    margin: -3.5px 0 0 -3.5px;
+    border-radius: 50%;
+    background: #8FA0BD;
+    pointer-events: none;
+}
+
+/* the glowing dot inside a clickable section star */
+.sco-dot{
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--main-color);
+    box-shadow: 0 0 22px rgba(110, 193, 255, 0.6);
+    transition: transform 0.25s;
+}
+
+/* Home gets a soft ring so it reads as the starting point */
+.sco-star.home .sco-dot{ box-shadow: 0 0 0 8px rgba(110, 193, 255, 0.2), 0 0 22px rgba(110, 193, 255, 0.6); }
+.sco-star.antares .sco-dot{ background: #FF9A6B; box-shadow: 0 0 22px rgba(255, 154, 107, 0.6); } 
+
+.sco-star:hover .sco-dot,
+.sco-star:focus-visible .sco-dot{
+    transform: scale(1.6);
+}
+
+/* ---- stretched mode ---- */
+/* lines you haven't reached yet are dim; travelled ones are lit */
+#scorpius.stretched .sco-line{ background: rgba(143, 160, 189, 0.35); }
+#scorpius.stretched .sco-line.lit{ background: rgba(110, 193, 255, 0.75); }
+
+/* the star of the section you're in grows and gets a ring */
+.sco-star.active .sco-dot{
+    transform: scale(1.3);
+    box-shadow: 0 0 0 8px rgba(110, 193, 255, 0.22), 0 0 26px rgba(110, 193, 255, 0.8);
+}
+.sco-star.antares.active .sco-dot{
+    box-shadow: 0 0 0 8px rgba(255, 154, 107, 0.22), 0 0 26px rgba(255, 154, 107, 0.8);
+}
+.sco-star.active .sco-label{ color: var(--main-color); }
+
+/* labels move from under the star to its left side */
+#scorpius.stretched .sco-label{ transform: translate(calc(-100% - 16px), -50%); }
+
+/* keep section content out of the constellation's lane on wide screens */
+@media (min-width: 1000px){
+    section:not(#home){ padding-right: max(8%, 210px); }
+}
+
+/* the star's name; dark background so it stays readable on light sections too */
+.sco-label{
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, 14px);   /* under the star */
+    white-space: nowrap;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #C9D2E3;
+    background: rgba(11, 16, 26, 0.82);
+    padding: 3px 8px;
+    border-radius: 6px;
+    transition: transform 1.2s var(--ease), color 0.4s;
 }
 
 #stars{
@@ -150,28 +300,27 @@ section{
 }
 
 .hero-content{
-    position: relative;   /* lifts the text above the canvas */
-    z-index: 1;
-    color: white;
-    padding: 0 20px;
+    flex: 1 1 420px;
+    min-width: 0;         /* lets long words shrink instead of pushing the map out */
 }
 
 .hero-content h1{
-    font-size: clamp(2.5rem, 8vw, 5.5rem);
-    font-weight: 700;
-    line-height: 1.1;
-}
-
-.hero-content h1 span{
-    color: var(--main-color);
-    text-shadow: 0 0 20px var(--main-color);
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3.5rem, 7.5vw, 7rem);
+    font-weight: 800;
+    line-height: 0.95;
+    letter-spacing: -0.02em;
 }
 
 .typewriter{
-    margin-top: 10px;
-    font-weight: 600;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    margin-top: 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: clamp(1rem, 1.6vw, 1.2rem);
+    color: rgba(255, 255, 255, 0.6);
 }
+
+/* the * rule at the top sets Poppins on every element, so the span needs Space Mono too */
+.typewriter span{ font-family: 'Space Mono', monospace; }
 
 .typewriter span{
     color: var(--main-color);
@@ -196,7 +345,7 @@ section{
 }
 
 #home .social-links{
-    margin-top: 30px;
+    margin-top: 0;
 }
 
 .social-links i{
@@ -236,29 +385,117 @@ section{
     color: var(--main-color);
 }
 
+/* ---------- Light blue sections ---------- */
+/* The * rule at the top makes every element white. Inside a .light section
+   we switch the text to dark instead. (.light * beats * because a class
+   is more specific than the bare * selector.) */
+.light{
+    background: var(--light);
+}
+
+.light,
+.light *{
+    color: var(--night);
+}
+
+/* centered content column */
+.section-inner{
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* big Syne heading under the star tag (replaces the centered .section-title) */
+.section-heading{
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4.5vw, 3.6rem);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+    max-width: 900px;
+    margin: 0.5rem 0 3rem;
+}
+
+/* the star tag as a pill, in a darker blue so it's readable on light blue */
+.sco-tag.on-light{
+    display: inline-block;
+    color: #1D5FA8;
+    background: #C2D9EE;
+    padding: 6px 12px;
+    border-radius: 8px;
+}
+
+.light .btn-main{
+    background-color: var(--night);
+    border-color: var(--night);
+    color: white;
+}
+
+.light .btn-main:hover{
+    background-color: transparent;
+    color: var(--night);
+}
+
 /* About Section */
 #about{
     min-height: auto;
-    padding-bottom: 20px;
+    padding-bottom: 100px; 
 }
 
 .about-block{
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 4rem;
-    max-width: 1000px;
-    margin: 0 auto;
 }
 
 .about-image{
-    flex: 0 0 40%;
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+}
+
+/* square box that holds the round photo and the orbit ring */
+.orbit-frame{
+    position: relative;
+    width: 300px;
+    height: 300px;
+    display: grid;
+    place-items: center;
+}
+
+/* the ring: a circle a bit bigger than the photo (inset: -14px sticks out 14px on each side) */
+.orbit{
+    position: absolute;
+    inset: -14px;
+    border: 1px solid #9FB6D0;
+    border-radius: 50%;
+    animation: orbit-spin 18s linear infinite;   /* turning the ring carries the star around */
+}
+
+/* the little star sitting on the ring's right edge */
+.orbit-star{
+    position: absolute;
+    top: 50%;
+    right: -6px;
+    width: 11px;
+    height: 11px;
+    margin-top: -5.5px;    /* half its height, so it sits exactly on the line */
+    border-radius: 50%;
+    background: var(--main-color);
+    box-shadow: 0 0 12px var(--main-color);
+}
+
+@keyframes orbit-spin{
+    to { transform: rotate(360deg); }
 }
 
 .about-image img{
     display: block;
-    width: 100%;
-    border-radius: 10px;
+    width: 270px;
+    height: 270px;
+    border-radius: 50%;    
+    object-fit: cover;     /* fills the circle without stretching the picture */
 }
 
 .about-text{
@@ -268,160 +505,183 @@ section{
 
 .about-text p{
     margin-bottom: 1.2rem;
+    color: #2B3446;
+}
+
+.light .fun-fact{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.9rem;
+    color: #1D5FA8;
+}
+
+/* a 2-column grid of white cells. The 1px gap shows the
+   grid's background through it, which draws thin lines between the cells. */
+.about-facts{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1px;
+    max-width: 560px;
+    margin-bottom: 1.6rem;
+    background: #B9CBE0;
+    border: 1px solid #B9CBE0;
+    border-radius: 14px;
+    overflow: hidden;      /* clips the cells to the rounded corners */
+}
+
+.about-facts div{
+    background: white;
+    padding: 14px 18px;
+}
+
+.about-facts dt{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #4A5468;
+}
+
+.about-facts dd{
+    font-weight: 600;
 }
 
 /* Skills Section */
 #skills{
     position: relative;
     min-height: auto;
-    padding-top: 50px;
+    padding-top: 90px;    
+    padding-bottom: 90px;
 }
 
-.constellations{
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-    gap: 2rem;
-    max-width: 1100px;
-    margin: 0 auto;
+/* orange pill for the skills tag */
+.antares-tag{
+    display: inline-block;
+    color: #FFB08A;
+    background: rgba(255, 154, 107, 0.12);
+    padding: 6px 12px;
+    border-radius: 8px;
 }
 
-.constellation{
-    width: 100%;
-    max-width: 560px;
-    justify-self: center;
-    padding: 1.5rem 1.5rem 1rem;
-    border: 1px solid rgba(48, 137, 179, 0.35);
-    border-radius: 16px;
-    background:
-        radial-gradient(circle at 50% 120%, rgba(48, 137, 179, 0.18), transparent 60%),
-        rgba(255, 255, 255, 0.03);
-}
-
-.constellation-head{
-    display: grid;
-    gap: 0.2rem;
-}
-
-.constellation-tag{
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
+/* the ✦ after a heading */
+.accent{
     color: var(--main-color);
 }
 
-.constellation-head h3{
-    font-size: 1.6rem;
-    font-weight: 600;
-    line-height: 1.1;
+/* heading row above the skill boxes */
+.skills-head{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 3rem;
 }
 
-.constellation-head p{
-    font-size: 0.8rem;
-    color: rgba(255, 255, 255, 0.55);
+.skills-head .section-heading{
+    margin-bottom: 0;
 }
 
-.sky{
-    position: relative;
-    aspect-ratio: 3 / 2;
-    margin: 0.5rem 1.5rem 1.5rem;   /* room so edge stars and their names don't get cut off */
-}
-
-.sky svg{
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    overflow: visible;
-}
-
-.sky line{
-    stroke: rgba(150, 200, 230, 0.45);
-    stroke-width: 0.4;
-    stroke-dasharray: 1;
-    stroke-dashoffset: 1;            /* hidden until the sky is "drawn" */
-    transition: stroke-dashoffset 1.2s ease var(--d, 0s), stroke 0.3s linear;
-}
-
-.sky.drawn line{
-    stroke-dashoffset: 0;
-}
-
-.sky line.lit{
-    stroke: rgb(140, 215, 255);
-    filter: drop-shadow(0 0 1px rgb(140, 215, 255));
-}
-
-.skill-star{
-    position: absolute;
-    transform: translate(-50%, -50%);   /* the x / y point is the center of the orb */
-    outline: none;
-    cursor: default;
-    animation: star-twinkle 3.5s ease-in-out infinite;
-}
-
-.skill-star .orb{
+/* the boxes: as many columns as fit, each at least 240px wide */
+.skill-groups{
     display: grid;
-    place-items: center;
-    width: 58px;
-    height: 58px;
-    border-radius: 50%;
-    background: radial-gradient(circle, rgba(48, 137, 179, 0.35) 0%, rgba(11, 16, 26, 0.9) 70%);
-    border: 1px solid rgba(140, 215, 255, 0.5);
-    box-shadow: 0 0 14px rgba(48, 137, 179, 0.5);
-    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 1.25rem;
 }
 
-.skill-star i{
-    font-size: 1.6rem;
-    color: rgb(170, 220, 245);
-    transition: color 0.3s ease;
+.skill-group{
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    padding: 1.6rem;
+    background: #121A2E;
+    border: 1px solid #222C45;
+    border-radius: 20px;
+    transition: border-color 0.25s;
 }
 
-.skill-star .name{
-    position: absolute;              /* out of the layout, so lines hit the orb's center */
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-top: 0.4rem;
+.skill-group:hover{
+    border-color: rgba(110, 193, 255, 0.45);
+}
+
+/* group name on the left, its number (01, 02...) on the right */
+.skill-group-head{
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.skill-group h3{
+    font-family: 'Syne', sans-serif;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.skill-group-num{
+    font-family: 'Space Mono', monospace;
     font-size: 0.75rem;
-    font-weight: 600;
-    letter-spacing: 0.05em;
-    white-space: nowrap;
-    color: rgba(255, 255, 255, 0.75);
-    transition: color 0.3s ease;
+    color: rgba(255, 255, 255, 0.5);
 }
 
-.skill-star:hover,
-.skill-star:focus-visible{
-    animation-play-state: paused;
-    z-index: 2;
+.skill-group p{
+    font-size: 0.85rem;
+    color: rgba(255, 255, 255, 0.6);
 }
 
-.skill-star:hover .orb,
-.skill-star:focus-visible .orb{
-    transform: scale(1.18);
-    border-color: white;
-    box-shadow: 0 0 28px rgb(48, 137, 179), 0 0 60px rgba(48, 137, 179, 0.5);
+/* the chips are a <ul>, so remove the default bullets and indent */
+.chips{
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
 }
 
-.skill-star:hover i,
-.skill-star:focus-visible i,
-.skill-star:hover .name,
-.skill-star:focus-visible .name{
-    color: white;
+.chip{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 6px 12px;
+    border: 1px solid #2E3A58;
+    border-radius: 999px;      /* a big radius = fully rounded ends */
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    color: #D6DEEC;
+    transition: border-color 0.2s;
 }
 
-@keyframes star-twinkle{
-    0%, 100% { opacity: 1; }
-    50%      { opacity: 0.7; }
+.chip i{
+    font-size: 0.95rem;
+    color: var(--main-color);
+}
+
+/* hovering a box outlines its chips */
+.skill-group:hover .chip{
+    border-color: rgba(110, 193, 255, 0.5);
 }
 
 /* Projects Section */
+#projects{
+    min-height: auto;
+    padding-bottom: 100px;
+}
+
+/* heading row */
+.projects-head{
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.projects-head .section-heading{
+    margin-bottom: 0;
+}
+
 .projects-grid{
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-    gap: 2rem;
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
     max-width: 1100px;
     margin: 0 auto;
 }
@@ -472,11 +732,85 @@ section{
     text-decoration: underline;
 }
 
+/* project cards on the light blue background: white cards, softer hover.
+   Each card is a 2-column grid: text on the left, screenshot on the right.
+   The card's children are (in this order): img, .tech, h3, p, .project-links */
+.light .project-card{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-rows: auto auto auto 1fr;  
+    column-gap: 2.5rem;
+    row-gap: 0.8rem;
+    align-items: start;
+    padding: 2rem;
+    background: white;
+    border: 1px solid #C9D6E6;
+    border-radius: 18px;
+}
+
+.light .project-card img{
+    grid-column: 2;
+    grid-row: 1 / -1;
+    align-self: center;
+    aspect-ratio: 2 / 1;      
+    border-radius: 12px;
+    border: 1px solid #E1E8F1;
+}
+
+.light .project-card .tech,
+.light .project-card h3,
+.light .project-card p,
+.light .project-card .project-links{
+    grid-column: 1;
+}
+
+.light .project-card .project-links{
+    align-self: end;
+    padding-top: 0.6rem;
+}
+
+.light .project-card:hover{
+    box-shadow: 0 14px 30px rgba(11, 16, 26, 0.12);
+}
+
+.light .project-card h3{
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);   
+    line-height: 1.1;
+}
+
+.light .project-card p{
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: #2B3446;
+}
+
+.light .project-card .tech{
+    font-family: 'Space Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: #1D5FA8;
+}
+
+.light .project-card a{
+    color: #1D5FA8;
+}
+
 /* Contact Section */
 #contact{
     position: relative;
     min-height: auto;
     padding-bottom: 100px;
+}
+
+/* star tag + big heading, centered above the card */
+.contact-head{
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.contact-head .section-heading{
+    margin: 0.5rem auto 0;
 }
 
 .contact-card{
@@ -492,10 +826,6 @@ section{
     border: 2px solid var(--main-color);
     border-radius: 16px;
     box-shadow: 0 0 30px rgba(48,137,179,0.25);
-}
-
-.contact-card h3{
-    font-size: clamp(1.5rem, 4vw, 2.2rem);
 }
 
 .contact-status{
@@ -542,17 +872,6 @@ section{
     color: var(--night);
 }
 
-.deco-star{
-    position: absolute;
-    color: var(--main-color);
-    pointer-events: none;
-}
-
-.star-1{top: 30px; right: 6%;  font-size: 1.2rem;}
-.star-2{top: 70px; right: 11%; font-size: 0.6rem;}
-.star-3{bottom: 90px; left: 11%; font-size: 0.8rem;}
-.star-4{bottom: 130px; left: 6%; font-size: 1rem;}
-
 /* Footer */
 footer{
     background: var(--night);
@@ -594,6 +913,17 @@ footer{
         font-size: 1.8rem;
     }
  
+    /* hero: map goes under the text */
+    .hero-inner{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .hero-map{
+        flex: none;
+        width: 100%;
+    }
+
     /* about: stack the photo above the text */
     .about-block{
         flex-direction: column;
@@ -603,7 +933,13 @@ footer{
  
     .about-image{
         flex: none;
-        width: 70%;
+        width: auto;
+    }
+
+    /* center the facts grid, since the about text is centered on small screens */
+    .about-facts{
+        margin-left: auto;
+        margin-right: auto;
     }
  
     .social-links i{
@@ -617,24 +953,12 @@ footer{
     }
 }
 
-@media (max-width: 800px){
-
-    /* top stars: in the padding above the title */
-    .star-1{ top: 20px; right: 6%; }
-    .star-2{ top: 42px; right: 12%; }
-
-    /* bottom stars: in the padding below the card */
-    .star-3{ bottom: 25px; left: 11%; }
-    .star-4{ bottom: 55px; left: 6%; }
-}
-
 @media (max-width: 700px){
  
     .menu-toggle{
         display: block;
     }
  
-    /* the links become a dropdown under the nav bar */
     .nav-container .links{
         position: absolute;
         top: 100%;
@@ -674,7 +998,18 @@ footer{
         text-align: center;
     }
  
-    /* the underline animation doesn't suit a full-width row */
+    /* projects: stack each card: screenshot on top, text under it */
+    .light .project-card{
+        grid-template-columns: 1fr;
+        grid-template-rows: none;
+        padding: 1.4rem;
+    }
+
+    .light .project-card img{
+        grid-column: 1;
+        grid-row: auto;     
+    }
+
     .nav-container .links a::before{
         display: none;
     }
@@ -690,29 +1025,17 @@ footer{
         padding: 60px 6%;
     }
  
-    /* skills: taller sky so the stars have room */
-    .constellation{
-        padding: 1.2rem 1rem 0.5rem;
+    /* about: smaller orbit frame so it fits narrow phones */
+    .orbit-frame{
+        width: 240px;
+        height: 240px;
     }
- 
-    .sky{
-        aspect-ratio: 1 / 1;
-        margin: 0.5rem 1rem 1.5rem;
+
+    .about-image img{
+        width: 216px;
+        height: 216px;
     }
- 
-    .skill-star .orb{
-        width: 46px;
-        height: 46px;
-    }
- 
-    .skill-star i{
-        font-size: 1.3rem;
-    }
- 
-    .skill-star .name{
-        font-size: 0.7rem;
-    }
- 
+
     /* contact: tighter card */
     .contact-card{
         padding: 2rem 1.25rem;
@@ -728,8 +1051,16 @@ footer{
         transition: none !important;
         pointer-events: auto !important;
     }
-    .skill-star{ animation: none; }
-    .sky line{ transition: none; }
     .typewriter span::after{ animation: none; }   /* blinking cursor */
     .dot{ animation: none; }                      /* pulsing "open to opportunities" dot */
+    .sco-line, .sco-star, .sco-label{ transition: none; }
+    .orbit{ animation: none; }                    /* the circling star in About */
+}
+
+/* desktop: in the hero, Scorpius is the navigation, so hide the nav links */
+@media (min-width: 1000px){
+    nav:not(.scrolled) .links{
+        opacity: 0;
+        visibility: hidden;   /* also takes them out of keyboard tabbing while hidden */
+    }
 }
